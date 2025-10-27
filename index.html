@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="productApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Grid</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="ProductController">
+
+  <div class="container">
+    <h1>🛍️ Product Gallery</h1>
+
+    <!-- Search & Filter -->
+    <div class="filters">
+      <input type="text" ng-model="searchText" placeholder="🔍 Search products..." />
+      <select ng-model="selectedCategory">
+        <option value="">All Categories</option>
+        <option ng-repeat="c in categories">{{c}}</option>
+      </select>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="grid">
+      <div class="card"
+           ng-repeat="p in products | filter:{name:searchText} | filter:categoryFilter"
+           ng-click="openProduct(p)">
+        <img ng-src="..." alt="{{p.name}}" />
+        <div class="info">
+          <h3>{{p.name}}</h3>
+          <p class="price">₹{{p.price}}</p>
+          <p class="category">{{p.category}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" ng-show="selectedProduct">
+    <div class="modal-content">
+      <span class="close" ng-click="selectedProduct = null">&times;</span>
+      <img ng-src="{{selectedProduct.image}}" alt="{{selectedProduct.name}}" />
+      <h2>{{selectedProduct.name}}</h2>
+      <p><strong>Category:</strong> {{selectedProduct.category}}</p>
+      <p><strong>Price:</strong> ₹{{selectedProduct.price}}</p>
+      <p>{{selectedProduct.description}}</p>
+      <button ng-click="goToDetails(selectedProduct)">View Details</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
